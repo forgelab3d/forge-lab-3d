@@ -34,8 +34,9 @@ export default function Home() {
             alt="3D Printing Process" 
             className="w-full h-full object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-background via-background/90 to-background/40" />
-          <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent" />
+          {/* Fixed: Use black gradients for text contrast regardless of theme background color */}
+          <div className="absolute inset-0 bg-gradient-to-r from-black/90 via-black/80 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent opacity-80" />
         </div>
 
         <div className="container mx-auto px-4 z-10 relative">
@@ -50,14 +51,14 @@ export default function Home() {
               <span>{branding.tagline}</span>
             </motion.div>
             
-            <motion.h1 variants={fadeIn} className="text-5xl md:text-7xl font-heading font-bold leading-tight text-white">
+            <motion.h1 variants={fadeIn} className="text-5xl md:text-7xl font-heading font-bold leading-tight text-white drop-shadow-md">
               Sua imaginação, <br />
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-orange-400">
                 Materializada.
               </span>
             </motion.h1>
             
-            <motion.p variants={fadeIn} className="text-xl text-muted-foreground max-w-xl leading-relaxed">
+            <motion.p variants={fadeIn} className="text-xl text-gray-200 max-w-xl leading-relaxed drop-shadow-sm">
               {branding.message} Especialistas em impressão 3D de alta fidelidade para colecionáveis, protótipos e decoração exclusiva.
             </motion.p>
             
@@ -97,15 +98,15 @@ export default function Home() {
         <div className="container mx-auto px-4">
           <div className="text-center mb-16 space-y-4">
             <h2 className="text-3xl md:text-4xl font-heading font-bold text-foreground">O que nós forjamos</h2>
-            <p className="text-muted-foreground max-w-2xl mx-auto">
+            <p className="text-muted-foreground max-w-2xl mx-auto text-lg">
               Explore nossas categorias principais. De itens colecionáveis a soluções de engenharia.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {categories.slice(0, 3).map((cat, index) => (
               <Link key={cat.id} href={`/catalogo?cat=${cat.id}`}>
-                <a className="group relative overflow-hidden rounded-xl aspect-[4/3] shadow-md hover:shadow-xl transition-all duration-300 cursor-pointer">
+                <a className="group relative overflow-hidden rounded-2xl aspect-[4/3] shadow-lg hover:shadow-2xl hover:shadow-primary/20 transition-all duration-300 cursor-pointer border border-transparent hover:border-primary/50">
                   {/* Image Background */}
                   <div className="absolute inset-0 bg-muted">
                     {/* Using generated images dynamically based on category */}
@@ -117,15 +118,15 @@ export default function Home() {
                   </div>
                   
                   {/* Overlay */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-60 group-hover:opacity-80 transition-opacity" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent opacity-80 group-hover:opacity-90 transition-opacity" />
                   
                   {/* Content */}
-                  <div className="absolute bottom-0 left-0 p-6 w-full transform transition-transform duration-300 group-hover:-translate-y-2">
+                  <div className="absolute bottom-0 left-0 p-8 w-full transform transition-transform duration-300 group-hover:-translate-y-2">
                     <h3 className="text-2xl font-heading font-bold text-white mb-2 flex items-center gap-2">
                       {cat.name}
-                      <ArrowRight className="w-5 h-5 text-primary opacity-0 group-hover:opacity-100 -translate-x-4 group-hover:translate-x-0 transition-all" />
+                      <ArrowRight className="w-6 h-6 text-primary opacity-0 group-hover:opacity-100 -translate-x-4 group-hover:translate-x-0 transition-all" />
                     </h3>
-                    <p className="text-gray-200 text-sm line-clamp-2 opacity-0 group-hover:opacity-100 transition-opacity delay-100">
+                    <p className="text-gray-200 text-sm line-clamp-2 opacity-0 group-hover:opacity-100 transition-opacity delay-100 font-medium leading-relaxed">
                       {cat.description}
                     </p>
                   </div>
@@ -134,8 +135,8 @@ export default function Home() {
             ))}
           </div>
           
-          <div className="text-center mt-12">
-            <Button variant="ghost" className="text-primary hover:text-primary/80 hover:bg-primary/5 font-heading uppercase tracking-widest text-sm" asChild>
+          <div className="text-center mt-16">
+            <Button variant="ghost" size="lg" className="text-primary hover:text-primary/80 hover:bg-primary/5 font-heading uppercase tracking-widest text-sm font-bold border border-primary/20 hover:border-primary/50" asChild>
               <Link href="/catalogo">Ver todas as categorias</Link>
             </Button>
           </div>
@@ -143,7 +144,7 @@ export default function Home() {
       </section>
 
       {/* Quality & Process Section */}
-      <section className="py-24 bg-secondary/30 border-y border-border/50">
+      <section className="py-24 bg-secondary/50 border-y border-border/50">
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
             <div className="relative rounded-2xl overflow-hidden border border-border/50 shadow-2xl">
