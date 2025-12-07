@@ -62,19 +62,19 @@ export default function Home() {
             </motion.p>
             
             <motion.div variants={fadeIn} className="flex flex-wrap gap-4 pt-4">
-              <Button size="lg" className="text-lg px-8 h-14 bg-primary hover:bg-orange-600 shadow-[0_0_30px_-5px_rgba(234,88,12,0.4)] transition-all font-heading font-bold uppercase tracking-wide" asChild>
+              <Button size="lg" className="text-lg px-8 h-14 bg-primary hover:bg-orange-600 shadow-lg shadow-primary/20 transition-all font-heading font-bold uppercase tracking-wide text-white" asChild>
                 <Link href="/catalogo">
                   Ver Catálogo <ArrowRight className="ml-2 w-5 h-5" />
                 </Link>
               </Button>
-              <Button size="lg" variant="outline" className="text-lg px-8 h-14 border-primary/20 hover:bg-primary/10 hover:text-primary font-heading font-bold uppercase tracking-wide" asChild>
+              <Button size="lg" variant="outline" className="text-lg px-8 h-14 border-white/30 text-white hover:bg-white/10 hover:text-white hover:border-white font-heading font-bold uppercase tracking-wide bg-transparent" asChild>
                 <Link href="/personalizacao">
                   Projeto Sob Medida
                 </Link>
               </Button>
             </motion.div>
 
-            <motion.div variants={fadeIn} className="pt-8 flex items-center gap-6 text-sm text-muted-foreground">
+            <motion.div variants={fadeIn} className="pt-8 flex items-center gap-6 text-sm text-white/80">
               <div className="flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 text-primary" />
                 <span>Qualidade Premium</span>
@@ -105,7 +105,7 @@ export default function Home() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {categories.slice(0, 3).map((cat, index) => (
               <Link key={cat.id} href={`/catalogo?cat=${cat.id}`}>
-                <a className="group relative overflow-hidden rounded-xl aspect-[4/3] border border-border/50 cursor-pointer">
+                <a className="group relative overflow-hidden rounded-xl aspect-[4/3] shadow-md hover:shadow-xl transition-all duration-300 cursor-pointer">
                   {/* Image Background */}
                   <div className="absolute inset-0 bg-muted">
                     {/* Using generated images dynamically based on category */}
@@ -117,7 +117,7 @@ export default function Home() {
                   </div>
                   
                   {/* Overlay */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent opacity-80 group-hover:opacity-90 transition-opacity" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-60 group-hover:opacity-80 transition-opacity" />
                   
                   {/* Content */}
                   <div className="absolute bottom-0 left-0 p-6 w-full transform transition-transform duration-300 group-hover:-translate-y-2">
@@ -125,7 +125,7 @@ export default function Home() {
                       {cat.name}
                       <ArrowRight className="w-5 h-5 text-primary opacity-0 group-hover:opacity-100 -translate-x-4 group-hover:translate-x-0 transition-all" />
                     </h3>
-                    <p className="text-gray-300 text-sm line-clamp-2 opacity-0 group-hover:opacity-100 transition-opacity delay-100">
+                    <p className="text-gray-200 text-sm line-clamp-2 opacity-0 group-hover:opacity-100 transition-opacity delay-100">
                       {cat.description}
                     </p>
                   </div>
@@ -143,7 +143,7 @@ export default function Home() {
       </section>
 
       {/* Quality & Process Section */}
-      <section className="py-24 bg-card border-y border-border/50">
+      <section className="py-24 bg-secondary/30 border-y border-border/50">
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
             <div className="relative rounded-2xl overflow-hidden border border-border/50 shadow-2xl">
@@ -163,22 +163,22 @@ export default function Home() {
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                <div className="space-y-3 p-4 rounded-lg bg-background/50 border border-border/50">
+                <div className="space-y-3 p-4 rounded-lg bg-background border border-border/50 shadow-sm">
                   <Box className="w-8 h-8 text-primary" />
                   <h4 className="font-heading font-bold text-lg">Materiais Premium</h4>
                   <p className="text-sm text-muted-foreground">PLA+, PETG e Resina de alta tenacidade das melhores marcas do mercado.</p>
                 </div>
-                <div className="space-y-3 p-4 rounded-lg bg-background/50 border border-border/50">
+                <div className="space-y-3 p-4 rounded-lg bg-background border border-border/50 shadow-sm">
                   <Layers className="w-8 h-8 text-primary" />
                   <h4 className="font-heading font-bold text-lg">Alta Resolução</h4>
                   <p className="text-sm text-muted-foreground">Camadas de 0.1mm a 0.2mm para acabamento liso e detalhes nítidos.</p>
                 </div>
-                <div className="space-y-3 p-4 rounded-lg bg-background/50 border border-border/50">
+                <div className="space-y-3 p-4 rounded-lg bg-background border border-border/50 shadow-sm">
                   <Zap className="w-8 h-8 text-primary" />
                   <h4 className="font-heading font-bold text-lg">Calibração Perfeita</h4>
                   <p className="text-sm text-muted-foreground">Máquinas ajustadas diariamente para tolerâncias dimensionais exatas.</p>
                 </div>
-                <div className="space-y-3 p-4 rounded-lg bg-background/50 border border-border/50">
+                <div className="space-y-3 p-4 rounded-lg bg-background border border-border/50 shadow-sm">
                   <Star className="w-8 h-8 text-primary" />
                   <h4 className="font-heading font-bold text-lg">Pós-Processamento</h4>
                   <p className="text-sm text-muted-foreground">Lixamento, pintura e acabamento disponíveis sob consulta.</p>
@@ -198,8 +198,8 @@ export default function Home() {
           
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {testimonials.map((t, i) => (
-              <div key={i} className="bg-card p-8 rounded-xl border border-border/50 relative">
-                <div className="absolute -top-4 -left-4 w-8 h-8 bg-primary rounded-full flex items-center justify-center">
+              <div key={i} className="bg-card p-8 rounded-xl border border-border/50 relative shadow-sm hover:shadow-md transition-all">
+                <div className="absolute -top-4 -left-4 w-8 h-8 bg-primary rounded-full flex items-center justify-center shadow-lg shadow-primary/30">
                   <span className="text-white font-serif text-2xl leading-none">"</span>
                 </div>
                 <div className="flex gap-1 mb-4 text-orange-400">

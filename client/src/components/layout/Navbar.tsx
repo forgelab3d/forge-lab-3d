@@ -35,7 +35,7 @@ export function Navbar() {
     <nav
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 border-b ${
         scrolled
-          ? "bg-background/95 backdrop-blur-md border-border/40 py-2 shadow-md"
+          ? "bg-background/95 backdrop-blur-md border-border/40 py-2 shadow-sm"
           : "bg-transparent border-transparent py-4"
       }`}
     >
@@ -43,14 +43,14 @@ export function Navbar() {
         {/* Logo */}
         <Link href="/">
           <a className="flex items-center gap-3 group">
-            <div className="relative w-12 h-12 rounded-full overflow-hidden border-2 border-primary/20 group-hover:border-primary transition-colors shadow-[0_0_15px_rgba(234,88,12,0.3)]">
+            <div className="relative w-12 h-12 rounded-full overflow-hidden border-2 border-primary/20 group-hover:border-primary transition-colors shadow-sm">
                <img src={logoImage} alt="ForgeLab3D Logo" className="w-full h-full object-cover" />
             </div>
             <div className="flex flex-col">
-              <span className="font-heading font-bold text-xl tracking-wider leading-none text-foreground uppercase">
+              <span className={`font-heading font-bold text-xl tracking-wider leading-none uppercase transition-colors ${scrolled ? "text-foreground" : "text-white"}`}>
                 {branding.name}
               </span>
-              <span className="text-[10px] text-muted-foreground tracking-[0.2em] uppercase leading-none mt-1">
+              <span className={`text-[10px] tracking-[0.2em] uppercase leading-none mt-1 transition-colors ${scrolled ? "text-muted-foreground" : "text-white/80"}`}>
                 Print & Design
               </span>
             </div>
@@ -63,7 +63,7 @@ export function Navbar() {
             <Link key={link.href} href={link.href}>
               <a
                 className={`text-sm font-medium tracking-wide transition-colors hover:text-primary relative py-1 uppercase font-heading ${
-                  isActive(link.href) ? "text-primary" : "text-muted-foreground"
+                  isActive(link.href) ? "text-primary" : (scrolled ? "text-muted-foreground" : "text-white/90 hover:text-white")
                 }`}
               >
                 {link.label}
