@@ -3,9 +3,18 @@ import { categories, products } from "@/lib/data";
 import { useState, useMemo, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Search, Filter, ShoppingBag } from "lucide-react";
+import { Search, Filter, ShoppingBag, Check, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useSearch } from "wouter";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+  DialogFooter,
+} from "@/components/ui/dialog";
+import { Badge } from "@/components/ui/badge";
 
 export default function Catalog() {
   const searchString = useSearch();
@@ -16,6 +25,7 @@ export default function Catalog() {
 
   const [selectedCategory, setSelectedCategory] = useState(initialCategory);
   const [searchQuery, setSearchQuery] = useState("");
+  const [selectedProduct, setSelectedProduct] = useState<typeof products[0] | null>(null);
 
   // Update selected category if URL changes (e.g. from footer links)
   useEffect(() => {
@@ -95,7 +105,8 @@ export default function Catalog() {
                       exit={{ opacity: 0, scale: 0.9 }}
                       transition={{ duration: 0.2 }}
                       key={product.id}
-                      className="group bg-card border border-border/50 rounded-xl overflow-hidden hover:shadow-xl hover:shadow-primary/5 transition-all duration-300 flex flex-col"
+                      className="group bg-card border border-border/50 rounded-xl overflow-hidden hover:shadow-xl hover:shadow-primary/5 transition-all duration-300 flex flex-col cursor-pointer"
+                      onClick={() => setSelectedProduct(product)}
                     >
                       <div className="aspect-square bg-muted relative overflow-hidden">
                         <img 
@@ -104,7 +115,7 @@ export default function Catalog() {
                           className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
                         />
                         <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                          <Button className="font-heading uppercase font-bold tracking-wider">
+                          <Button className="font-heading uppercase font-bold tracking-wider pointer-events-none">
                             Ver Detalhes
                           </Button>
                         </div>
@@ -126,7 +137,15 @@ export default function Catalog() {
 
                         <div className="pt-4 border-t border-border/50 flex items-center justify-between">
                           <span className="text-xs text-muted-foreground">Sob Encomenda</span>
-                          <Button size="sm" variant="ghost" className="text-primary hover:text-primary hover:bg-primary/10 -mr-2">
+                          <Button 
+                            size="sm" 
+                            variant="ghost" 
+                            className="text-primary hover:text-primary hover:bg-primary/10 -mr-2"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              setSelectedProduct(product);
+                            }}
+                          >
                             <ShoppingBag className="w-4 h-4 mr-2" /> Orçar
                           </Button>
                         </div>
@@ -146,6 +165,70 @@ export default function Catalog() {
           </div>
         </div>
       </div>
+
+      {/* Product Details Modal */}
+      <Dialog open={!!selectedProduct} onOpenChange={(open) => !open && setSelectedProduct(null)}>
+        <DialogContent className="max-w-3xl p-0 overflow-hidden bg-card border-border">
+          {selectedProduct && (
+            <div className="flex flex-col md:flex-row">
+              <div className="md:w-1/2 relative bg-muted aspect-square md:aspect-auto">
+                <img 
+                  src={`/attached_assets/generated_images/${selectedProduct.image}`} 
+                  alt={selectedProduct.name}
+                  className="w-full h-full object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent md:hidden" />
+              </div>
+              <div className="md:w-1/2 p-6 md:p-8 flex flex-col">
+                <div className="mb-6">
+                  <Badge variant="outline" className="mb-2 text-primary border-primary/30">
+                    {categories.find(c => c.id === selectedProduct.category)?.name}
+                  </Badge>
+                  <DialogTitle className="text-3xl font-heading font-bold mb-2 text-foreground">
+                    {selectedProduct.name}
+                  </DialogTitle>
+                  <DialogDescription className="text-muted-foreground text-base">
+                    {selectedProduct.shortDescription}
+                  </DialogDescription>
+                </div>
+
+                <div className="space-y-6 flex-grow">
+                  <div>
+                    <h4 className="font-heading font-bold text-sm uppercase text-muted-foreground mb-2">Destaques</h4>
+                    <ul className="space-y-2">
+                      {selectedProduct.benefits.map((benefit, i) => (
+                        <li key={i} className="flex items-start gap-2 text-sm text-foreground">
+                          <Check className="w-4 h-4 text-primary mt-0.5 shrink-0" />
+                          <span>{benefit}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div>
+                    <h4 className="font-heading font-bold text-sm uppercase text-muted-foreground mb-2">Especificações</h4>
+                    <p className="text-sm text-foreground bg-muted/50 p-3 rounded-md border border-border/50">
+                      {selectedProduct.specs}
+                    </p>
+                  </div>
+                </div>
+
+                <DialogFooter className="mt-8 pt-4 border-t border-border/50">
+                  <Button className="w-full font-heading uppercase font-bold text-lg" asChild>
+                    <a 
+                      href={`https://wa.me/5511999999999?text=Olá! Gostaria de um orçamento para: ${selectedProduct.name}`} 
+                      target="_blank" 
+                      rel="noopener noreferrer"
+                    >
+                      <ShoppingBag className="w-4 h-4 mr-2" /> Solicitar Orçamento
+                    </a>
+                  </Button>
+                </DialogFooter>
+              </div>
+            </div>
+          )}
+        </DialogContent>
+      </Dialog>
     </Layout>
   );
 }
