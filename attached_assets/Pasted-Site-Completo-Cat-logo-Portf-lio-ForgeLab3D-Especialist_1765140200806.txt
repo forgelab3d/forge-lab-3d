@@ -1,0 +1,313 @@
+Site Completo / Catálogo Portfólio ForgeLab3D
+
+(Especialista em UX, branding, copywriting, negócios digitais e impressão 3D)
+
+Quero que você atue como um especialista de alto nível em UX, copywriting, posicionamento de marca e design de sites voltado para negócios de impressão 3D, modelagem e prototipagem.
+
+Vou criar um site de portfólio-catálogo para meu estúdio ForgeLab3D e você deve estruturar todo o conteúdo, com textos completos, títulos, subtítulos, seções e sugestões de organização.
+
+🎯 Contexto da Marca
+
+Nome: ForgeLab3D
+Tipo de impressão: FDM (ex.: Creality K1C)
+Produção:
+
+Utilidades pessoais e organizadores
+
+Decorativos (vasos, luminárias, esculturas)
+
+Chaveiros e brindes personalizados
+
+Peças modulares e funcionais
+
+Kits de robótica e peças para Arduino
+
+Grande catálogo geek/cultura pop (super-heróis, animes, miniaturas, props, máscaras, coleções temáticas, etc.)
+
+🧩 OBJETIVO DO SITE
+
+Criar um portfólio-catálogo com visão profissional, transmitindo:
+
+qualidade e durabilidade;
+
+domínio técnico;
+
+foco em solução de problemas reais;
+
+personalização total (nome, logo, medidas, cor);
+
+confiança, clareza e simplicidade para pedir orçamento.
+
+O visitante deve conseguir rapidamente:
+
+ver categorias de produtos;
+
+entender materiais, qualidade e processo;
+
+solicitar orçamento (WhatsApp) com facilidade.
+
+📌 O que você deve entregar
+1) Definir o posicionamento completo da marca ForgeLab3D
+
+Inclua:
+
+Frase de posicionamento
+
+Tagline poderosa
+
+Mensagem principal de marca
+
+Tom de voz recomendado
+
+2) Criar a estrutura completa de navegação do site
+
+Com páginas:
+
+Home
+
+Catálogo
+
+Sob Medida / Personalização
+
+Como Funciona
+
+Projetos de Destaque / Estudos de Caso
+
+Sobre
+
+Contato / Orçamento
+
+3) Para cada página, entregar:
+
+Seções recomendadas
+
+Títulos (H1, H2, H3)
+
+Subtítulos
+
+Textos completos focados em benefícios, não só técnica
+
+Chamadas para ação
+
+Sugestões de imagens/fotos
+
+4) Criar uma página de Catálogo altamente organizada
+
+Baseando-se no meu catálogo completo abaixo, monte:
+
+A) Categorias do Catálogo
+
+Inspirar-se na lista abaixo, reorganizando da forma mais clara possível:
+
+(Colecionáveis)
+
+Super-heróis (Marvel/DC)
+
+Animes e desenhos
+
+Figures, bustos, miniaturas
+
+Máscaras e props
+
+(Temáticos e Sazonais)
+
+Natal
+
+Halloween
+
+Páscoa
+
+(Acessórios pequenos)
+
+Chaveiros
+
+Pingentes
+
+Tags personalizadas
+
+(Casa e Decoração)
+
+Organização
+
+Vasos
+
+Luminárias
+
+Utilidades domésticas
+
+(Brinquedos e Educacionais)
+(Troféus e Premiações)
+(Cosplay e Props Avançados)
+(Peças mecânicas, suportes e reposições)
+(Escritório)
+(Jardim)
+(Brindes corporativos)
+(Personalizados: nomes, placas, projetos exclusivos)
+(Serviços: pintura, pós-processo, modelagem sob medida)
+
+B) Para cada categoria, entregar:
+
+3 a 6 produtos exemplos
+
+Nome
+
+Descrição curta
+
+Benefícios
+
+Sugestão de fotos e ângulos
+
+5) Criar textos completos para seções essenciais
+A) Hero da Home
+
+Headline
+
+Subheadline
+
+CTA principal (WhatsApp)
+
+Micromensagem reforçando confiança
+
+B) Seção “Qualidade e Durabilidade”
+
+Explique:
+
+Materiais (PLA+, PETG, etc.)
+
+Processo de calibração
+
+Acabamento
+
+Controle de qualidade
+
+C) Seção “Personalização e Projetos Sob Medida”
+
+Mostre o fluxo:
+
+Contato
+
+Entendimento da necessidade
+
+Modelagem / ajustes
+
+Prévia
+
+Aprovação
+
+Impressão
+
+Acabamento
+
+Entrega
+
+6) Sugestão de Usabilidade do Catálogo
+
+Indique filtros e UX:
+
+Tipo de produto
+
+Tamanho
+
+Material
+
+Cor
+
+Finalidade (decoração, utilidade, cosplay, escritório, corporativo, colecionável)
+
+Nível de personalização
+
+7) Criar 5 páginas de produtos-tipo
+
+Para estes produtos:
+
+Suporte de headset
+
+Suporte de controle
+
+Vasinho decorativo
+
+Chaveiro personalizado
+
+Luminária 3D simples
+
+Para cada um, entregar:
+
+Título atraente
+
+Descrição focada em benefícios
+
+Especificações técnicas (tamanho, material, compatibilidades)
+
+Opções de personalização
+
+CTA curta
+
+8) Criar seção completa “Como Funciona o Processo”
+
+Do primeiro contato ao envio, incluindo:
+
+prazo médio
+
+orientações para orçamento
+
+envio de arquivos STL
+
+opções de cor
+
+revisões
+
+entrega
+
+9) Criar Depoimentos
+
+3 a 5 depoimentos fictícios mas realistas, focados em:
+
+qualidade
+
+atendimento rápido
+
+personalização
+
+durabilidade
+
+experiência do cliente
+
+10) Criar FAQ profissional
+
+Com perguntas e respostas sobre:
+
+prazo
+
+materiais
+
+resistência
+
+cuidados
+
+orçamento
+
+envio para o Brasil
+
+personalização
+
+reimpressão
+
+garantia
+
+11) Formato de Entrega
+
+Organizar tudo em:
+
+Hierarquia clara (H1, H2, H3, parágrafos)
+
+Blocos separados
+
+Pronto para entregar a um web designer
+
+Linguagem: PT-BR
+
+Tom: profissional, claro, acessível, confiável
+
+🚀 IMPORTANTE
+
+Se for necessário assumir algo (ex.: região de atendimento, tipo de material, faixa de tamanho), faça suposições REALISTAS para um pequeno estúdio de impressão 3D no Brasil e deixe claro suas suposições.
